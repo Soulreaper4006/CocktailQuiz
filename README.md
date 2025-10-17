@@ -27,4 +27,4 @@ exemple ":zap: ajoute de l'api"
 
 ## Product backlog
 
-Quand on fait un 'issue' on le fait sois pour régler un 'problème' , sois pour intégrer une 'fonctionnalité'
+Quand on fait un __issue__ on le fait sois pour régler un __problème__ , sois pour intégrer une __fonctionnalité__
