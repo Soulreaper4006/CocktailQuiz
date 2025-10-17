@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+<section class="section">
+    {{ form.csrf_token }}
+
+    <form method="POST" action="">
+        {{ form.csrf_token }}
+        {{ form.ingredient.label }} : {{ form.ingredient() }}
+        <input type="submit" value="Go">
+    </form>
+</section>
+
+</body>
+</html>
