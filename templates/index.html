@@ -27,7 +27,7 @@
         .quiz-case {
             background-color: #e0e0e0; /* Couleur grise pour la case */
             border-radius: 10px;
-            padding: 30px;
+            padding: 35px;
             text-align: center;
             width: 90%;
             max-width: 500px;
@@ -40,7 +40,7 @@
             color: #444;
             margin-top: 0;
             margin-bottom: 25px;
-            font-size: 1.8em;
+            font-size: 1.6em;
         }
 
         /* --- Styles des Boutons Sympas --- */
@@ -52,7 +52,7 @@
 
         .quiz-button {
             background-color: #6c757d; /* Gris un peu plus foncé */
-            color: white;
+            color: #444;
             border: none;
             padding: 12px 25px;
             margin: 0 10px;
@@ -75,25 +75,112 @@
             transform: translateY(0); /* Retour à la position normale quand on clique */
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
+        .theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1000;
+}
+
+.theme-toggle .icon {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.3s;
+}
+.theme-toggle .icon:hover {
+  transform: scale(1.1);
+}
+
+.theme-toggle .moon {
+  display: block;
+}
+
+.theme-toggle .sun {
+  display: none;
+}
+
+body.dark-mode .theme-toggle .moon {
+  display: none;
+}
+
+body.dark-mode .theme-toggle .sun {
+  display: block;
+}
+
+body.dark-mode {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+body.dark-mode .quiz-case {
+  background: #2d2d2d;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    border-color: #2d2d2d;
+}
+
+body.dark-mode .quiz-case h2 {
+  color: #ffffff;
+}
+
+body.dark-mode .quiz-button {
+  color: #ffffff;
+    background: #424141;
+}
+
+body.dark-mode .titre{
+    color: #ffffff;
+}
+
+body.dark-mode .input-field input[type="text"] {
+  background: #3a3a3a;
+  border-color: #555;
+  color: #ffffff;
+}
+
+body.dark-mode .input-field input[type="text"]:focus {
+  border-color: #4caf50;
+  background: #404040;
+}
+
+body.dark-mode .input-field input[type="text"]::placeholder {
+  color: #999;
+}
+
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Bienvenue dans le quiz des alcooliques pour les nul</h1>
+        <h1 class="titre">Bienvenue dans le quiz des alcooliques pour les nul</h1>
     </header>
+    <button class="theme-toggle">
+  <img src="https://cdn-icons-png.flaticon.com/512/61/61412.png" alt="Mode nuit" class="icon moon">
+  <img src="https://img.icons8.com/ios11/512/FFFFFF/sun.png" alt="Mode jour" class="icon sun">
+</button>
 
     <div class="quiz-case">
 
         <h2>Êtes-vous prêt à commencer le test ?</h2>
 
         <div class="button-container">
-            <button class="quiz-button">Commencer le Quiz</button>
-
-            <button class="quiz-button">Règles du Jeu</button>
+            <a href={{ url_for('quiz') }}>
+                <button class="quiz-button">Commencer le Quiz alcool</button></a>
+            <a href={{ url_for('sans_alcool') }}>
+                <button class="quiz-button">Commencer le Quiz sans alcool</button></a>
         </div>
 
     </div>
+<script>
+        const themeToggleButton = document.querySelector('.theme-toggle');
+        const body = document.body;
 
+        themeToggleButton.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        });
+    </script>
 </body>
 </html>
