@@ -28,3 +28,16 @@ exemple ":zap: ajoute de l'api"
 ## Product backlog
 
 Quand on fait un __issue__ on le fait sois pour régler un __problème__ , sois pour intégrer une __fonctionnalité__
+
+| Fonctionnalité                            |
+|-------------------------------------------| 
+| Rédaction du Readme                       | 
+| Mise en place du css du site              | 
+| Mise en place du css du site ++           |
+| Création du quizz                         | 
+| Intégration de la base de données         | 
+| Mise en place de l'api                    | 
+| Mise en place de reponse a chaque requete |
+| Mode nuit et jour pour apaise les yeux    |
+| Message de prévention                     |
+| Mise en place d un tableau de score       |
