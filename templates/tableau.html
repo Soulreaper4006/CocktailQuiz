@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>Tableau des scores</title>
+  </head>
+  <body>
+    <div>
+      <h1>Tableau des scores</h1>
+
+      {% if joueurs and joueurs|length > 0 %}
+        <table border="1" cellpadding="6" cellspacing="0">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Score</th>
+              <th>Objet</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for j in joueurs %}
+              <tr>
+                <td>{{ j['nom'] }}</td>
+                <td>{{ j['score'] }}</td>
+                <td>{{ j['objet'] or '' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>Aucun joueur enregistré.</p>
+      {% endif %}
+
+    </div>
+  </body>
+</html>
