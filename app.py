@@ -10,7 +10,7 @@ from flask_wtf.csrf import CSRFProtect, CSRFError
 import sqlite3
 app = Flask(__name__)
 
-@app.route("/", methods=["GET", "POST"])
+@app.route('/alcool', methods=["GET", "POST"])
 def quiz():
     result = None
     result_class = ""
@@ -28,8 +28,7 @@ app.secret_key = 'Ma clé secrète'
 @app.route('/')
 def hello_world():  # put application's code here
     return render_template('index.html')
-def index():  # put application's code here
-    return render_template('index.html')
+
 
 
 class IngredientForm(FlaskForm):
@@ -43,9 +42,7 @@ def form():
         return render_template('reponse.html',reponse_json=reponse_json)
     return render_template('form.html',form = i_form)
 
-@app.route('/aclool')
-def alcool():
-    return "page alcool"
+
 
 @app.route('/sansalcool')
 def sans_alcool():
