@@ -2,12 +2,24 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Questionnaire cocktail</title>
 </head>
 <body>
 
+<section class = "section">
+    <h1> Questionnaire de cocktail</h1>
+
+
+</section>
+
 
 <section class="section">
+    {% if correct %}
+        <p>Ingrédient {{ ingredient }} est correct, il reste {{ nbIngredients }} ingredients</p>
+    {% else %}
+        <p>Ingrédient {{ ingredient }} incorrect, il reste {{ nbIngredients }} ingredients</p>
+    {% endif %}
+    <p>Saisissez un ingrédient</p>
     {{ form.csrf_token }}
 
     <form method="POST" action="">
