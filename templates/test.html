@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mini Quiz - Version Texte</title>
+  <style>
+    body {
+      background: #f5f5f5;
+      font-family: system-ui, sans-serif;
+    }
+
+    .quiz-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 400px;
+      margin: 3rem auto;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .quiz-box h2 {
+      margin-bottom: 1.5rem;
+      color: #333;
+      font-size: 1.6rem;
+      text-align: center;
+    }
+
+    .question {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* Conteneur de l'image */
+    .image-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .image-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .input-field input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .input-field input[type="text"]:focus {
+      outline: none;
+      border-color: #4caf50;
+      box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+    }
+
+    /* Message de validation */
+    .result {
+      margin-top: 1.2rem;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .result.correct {
+      color: #28a745;
+    }
+
+    .result.wrong {
+      color: #dc3545;
+    }
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1000;
+}
+
+.theme-toggle .icon {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.3s;
+}
+.theme-toggle .icon:hover {
+  transform: scale(1.1);
+}
+
+.theme-toggle .moon {
+  display: block;
+}
+
+.theme-toggle .sun {
+  display: none;
+}
+
+body.dark-mode .theme-toggle .moon {
+  display: none;
+}
+
+body.dark-mode .theme-toggle .sun {
+  display: block;
+}
+
+body.dark-mode {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+body.dark-mode .quiz-box {
+  background: #2d2d2d;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .quiz-box h2 {
+  color: #ffffff;
+}
+
+body.dark-mode .question {
+  color: #ffffff;
+}
+
+body.dark-mode .input-field input[type="text"] {
+  background: #3a3a3a;
+  border-color: #555;
+  color: #ffffff;
+}
+
+body.dark-mode .input-field input[type="text"]:focus {
+  border-color: #4caf50;
+  background: #404040;
+}
+
+body.dark-mode .input-field input[type="text"]::placeholder {
+  color: #999;
+}
+
+
+  </style>
+</head>
+<body>
+
+<!-- Button pour changer de theme -->
+<button class="theme-toggle">
+  <img src="https://cdn-icons-png.flaticon.com/512/61/61412.png" alt="Mode nuit" class="icon moon">
+  <img src="https://img.icons8.com/ios11/512/FFFFFF/sun.png" alt="Mode jour" class="icon sun">
+</button>
+
+  <form class="quiz-box" method="post" action="{{ url_for('quiz') }}">
+    <h2>Mini Quiz</h2>
+
+    <div class="question">Devine l'image?</div>
+
+    <div class="image-container">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUWisax0zu7kRPSCarWakgaBsf5LPOE8K8rQ&s" alt="Image mystère">
+    </div>
+
+    <div class="input-field">
+      <input type="text" name="q1" placeholder="Écris ta réponse ici..." required>
+      {% if result %}
+        <div class="result {{ result_class }}">{{ result }}</div>
+      {% endif %}
+    </div>
+  </form>
+
+<!-- Le script pour les buttons-->
+    <script>
+        const themeToggleButton = document.querySelector('.theme-toggle');
+        const body = document.body;
+
+        themeToggleButton.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        });
+    </script>
+
+
+</body>
+</html>
