@@ -154,7 +154,72 @@ body.dark-mode .input-field input[type="text"]::placeholder {
   color: #999;
 }
 
+    /* Timer - Style compact */
+    .timer {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
+    .timer.warning {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      animation: pulse 1s infinite;
+    }
+
+    .timer.expired {
+      background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+    }
+
+    .home-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      transition: all 0.3s;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .home-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+
+    .timer-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .home-button:active {
+      transform: translateY(0);
+    }
+     @media (max-width: 600px) {
+         .home-button {
+             padding: 10px 16px;
+             font-size: 0.9rem;
+         }
+     }
   </style>
 </head>
 <body>
@@ -165,8 +230,23 @@ body.dark-mode .input-field input[type="text"]::placeholder {
   <img src="https://img.icons8.com/ios11/512/FFFFFF/sun.png" alt="Mode jour" class="icon sun">
 </button>
 
+    <!-- Button pour revenir a l'accueil -->
+    <a href="{{ url_for('hello_world') }}" class="home-button">
+    <span>Home</span>
+    <span>Accueil</span>
+    </a>
+
+    <div class="timer-container">
+      <div class="timer" id="timer">
+        <span>️Timer :</span>
+        <span id="timeDisplay">5:00</span>
+      </div>
+    </div>
+
   <form class="quiz-box" method="post" action="{{ url_for('quiz') }}">
     <h2>Mini Quiz</h2>
+
+
 
     <div class="question">Devine l'image?</div>
 
@@ -184,13 +264,71 @@ body.dark-mode .input-field input[type="text"]::placeholder {
 
 <!-- Le script pour les buttons-->
     <script>
+        document.body.classList.add('dark-mode');
+    // Gestion du thème
         const themeToggleButton = document.querySelector('.theme-toggle');
         const body = document.body;
+     themeToggleButton.addEventListener('click', () => {
+     body.classList.toggle('dark-mode');
+    });
+        <!-- Le script pour le timer-->
+   const TOTAL_TIME = 300;
+    let timeLeft = TOTAL_TIME;
+    let timerInterval;
 
-        themeToggleButton.addEventListener('click', () => {
-        body.classList.toggle('dark-mode');
-        });
+    const timerElement = document.getElementById('timer');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const answerInput = document.getElementById('answerInput');
+    const quizForm = document.getElementById('quizForm');
+
+    function formatTime(seconds) {
+      const minutes = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${minutes}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updateTimer() {
+      timeDisplay.textContent = formatTime(timeLeft);
+
+      if (timeLeft <= 30 && timeLeft > 0) {
+        timerElement.classList.add('warning');
+      } else if (timeLeft <= 0) {
+        timerElement.classList.remove('warning');
+        timerElement.classList.add('expired');
+      }
+
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        timeDisplay.textContent = '0:00';
+        answerInput.disabled = true;
+        answerInput.placeholder = 'Temps écoulé!';
+
+        // Empêcher la soumission du formulaire
+        quizForm.onsubmit = function(e) {
+          e.preventDefault();
+          alert('Temps écoulé! Vous ne pouvez plus répondre.');
+          return false;
+        };
+      }
+
+      timeLeft--;
+    }
+
+    // Démarrer le timer au chargement de la page
+    window.addEventListener('load', () => {
+      // Affichage initial
+      updateTimer();
+
+      // Démarrer le compte à rebours après 1 seconde
+      timerInterval = setInterval(updateTimer, 1000);
+    });
+
+    // Arrêter le timer si le formulaire est soumis à temps
+    quizForm.addEventListener('submit', () => {
+      clearInterval(timerInterval);
+    });
     </script>
+
 
 
 </body>
