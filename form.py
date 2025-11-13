@@ -1,5 +1,5 @@
 import requests
-from flask import render_template, session
+from flask import render_template, session, redirect, url_for
 from flask_wtf import FlaskForm
 from wtforms import StringField
 from wtforms.validators import DataRequired
@@ -42,6 +42,13 @@ def formulaire(cocktailjson,strIngredients,nbIngredients,guesses) :
             strIngredients.remove(reponseUtilisateur)
             nbIngredients = nbIngredients - 1
             session['nbIngredients'] = nbIngredients
+
+            if nbIngredients == 0:
+                score_final = len(guesses) * 10 * 2
+                cocktail_trouve = nomCocktail
+
+                return redirect(url_for('saisie_score', score=score_final, objet=cocktail_trouve))
+
             correct = True
             accepted = request.cookies.get('accepted')
         return render_template('quizz.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail,accepted=accepted)
