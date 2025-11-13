@@ -232,7 +232,6 @@ body.dark-mode .input-field input[type="text"]::placeholder {
 
     <!-- Button pour revenir a l'accueil -->
     <a href="{{ url_for('hello_world') }}" class="home-button">
-    <span>Home</span>
     <span>Accueil</span>
     </a>
 
@@ -265,11 +264,11 @@ body.dark-mode .input-field input[type="text"]::placeholder {
 <!-- Le script pour les buttons-->
     <script>
         document.body.classList.add('dark-mode');
-    // Gestion du thème
+        // Gestion du thème
         const themeToggleButton = document.querySelector('.theme-toggle');
         const body = document.body;
-     themeToggleButton.addEventListener('click', () => {
-     body.classList.toggle('dark-mode');
+        themeToggleButton.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
     });
         <!-- Le script pour le timer-->
    const TOTAL_TIME = 300;
@@ -310,13 +309,10 @@ body.dark-mode .input-field input[type="text"]::placeholder {
           return false;
         };
       }
-
       timeLeft--;
     }
-
     // Démarrer le timer au chargement de la page
     window.addEventListener('load', () => {
-      // Affichage initial
       updateTimer();
 
       // Démarrer le compte à rebours après 1 seconde
@@ -328,8 +324,5 @@ body.dark-mode .input-field input[type="text"]::placeholder {
       clearInterval(timerInterval);
     });
     </script>
-
-
-
-</body>
+  </body>
 </html>

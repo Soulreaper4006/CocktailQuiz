@@ -175,9 +175,9 @@ body.dark-mode .input-field input[type="text"]::placeholder {
 
     </div>
 <script>
+        document.body.classList.add('dark-mode');
         const themeToggleButton = document.querySelector('.theme-toggle');
         const body = document.body;
-
         themeToggleButton.addEventListener('click', () => {
         body.classList.toggle('dark-mode');
         });
