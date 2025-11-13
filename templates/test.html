@@ -320,19 +320,38 @@
   </div>
 </div>
 
-<form class="quiz-box" method="post" action="{{ url_for('quiz') }}" id="quizForm">
+<form class="quiz-box" method="post" action="{{ url_for('form') }}" id="quizForm">
   <h2 id="title">Mini Quiz</h2>
-  <div class="question" id="question">Devine l'image?</div>
+  <div class="question" id="question">Devine les ingrédients du cocktail</div>
+    <p>Nom du cocktail : {{ nomCocktail }}</p>
+    {% if nbIngredients <= 0 %}
+        <p>Bien joué vous avez trouvé !</p>
+    {% elif correct is true %}
+        <p>Ingrédient correct, il reste {{ nbIngredients }} ingredients</p>
+    {% elif correct is false %}
+    <p>Ingrédient incorrect, il reste {{ nbIngredients }} ingredients</p>
+    {% endif %}
   <div class="image-container">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUWisax0zu7kRPSCarWakgaBsf5LPOE8K8rQ&s" alt="Image mystère">
+    <img src="{{ imgCocktail }}">
   </div>
 
   <div class="input-field">
-    <input type="text" name="q1" id="answerInput" placeholder="Écris ta réponse ici..." required>
-    {% if result %}
-      <div class="result {{ result_class }}">{{ result }}</div>
-    {% endif %}
+    {{ form.csrf_token }}
+
+    <form method="POST" action="">
+        {{ form.csrf_token }}
+        {{ form.ingredient.label }} : {{ form.ingredient() }}
+        <input type="submit" value="Go">
+    </form>
+
+      <!-- bouton pour changer de cocktail -->
+    <form method="POST" action="{{ url_for('new_cocktail') }}">
+        {{ form.csrf_token }}
+        <button type="submit">Changer de cocktail</button>
+    </form>
   </div>
+
+
 </form>
 
 <script>
