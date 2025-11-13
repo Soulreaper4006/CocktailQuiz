@@ -1,36 +1,81 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tableau des scores</title>
-  </head>
-  <body>
-    <div>
-      <h1>Tableau des scores</h1>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .score-table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+        .score-table th, .score-table td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .score-table th {
+            background-color: #6c757d; /* Gris de vos boutons */
+            color: white;
+            text-transform: uppercase;
+        }
+        .score-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .score-table tr:hover {
+            background-color: #e9e9e9;
+        }
+        .no-data {
+            text-align: center;
+            font-size: 1.2em;
+            color: #888;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
 
-      {% if joueurs and joueurs|length > 0 %}
-        <table border="1" cellpadding="6" cellspacing="0">
-          <thead>
-            <tr>
-              <th>Nom</th>
-              <th>Score</th>
-              <th>Objet</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for j in joueurs %}
-              <tr>
-                <td>{{ j['nom'] }}</td>
-                <td>{{ j['score'] }}</td>
-                <td>{{ j['objet'] or '' }}</td>
-              </tr>
-            {% endfor %}
-          </tbody>
+    <h1>Tableau des scores</h1>
+
+    {% if joueur %}
+
+        <table class="score-table">
+            <thead>
+                <tr>
+                    <th>Rang</th>
+                    <th>Nom du joueur</th>
+                    <th>Score</th>
+                    <th>Cocktail trouvé</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for j in joueur %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ j.nom }}</td>
+                    <td>{{ j.score }}</td>
+                    <td>{{ j.objet }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
         </table>
-      {% else %}
-        <p>Aucun joueur enregistré.</p>
-      {% endif %}
 
-    </div>
-  </body>
+    {% else %}
+        <p class="no-data">Aucun joueur enregistré.</p>
+    {% endif %}
+
+</body>
 </html>
