@@ -484,8 +484,8 @@
         {% if not accepted %}
     <div class="popup">
         <div class="popup-content">
-            <p>a consommez avec moderation.</p>
-            <p>pour continuer bouvez de l'eau (clicker sur la bouteille)</p>
+            <p>A consommer avec moderation.</p>
+            <p>Pour continuer buvez de l'eau (clickez sur la bouteille)</p>
 
             <div class="bottle" id="bottle">
                 <div class="liquid"></div>
@@ -504,10 +504,6 @@
         });
     </script>
     {% endif %}
-    {% elif correct is true %}
-        <p>Ingrédient correct, il reste {{ nbIngredients }} ingredients</p>
-    {% elif correct is false %}
-    <p>Ingrédient incorrect, il reste {{ nbIngredients }} ingredients</p>
     {% endif %}
 
   <!-- Messages de statut -->
