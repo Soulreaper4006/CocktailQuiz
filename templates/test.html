@@ -33,7 +33,6 @@
       text-align: center;
     }
 
-    /* Conteneur de l'image */
     .image-container {
       display: flex;
       justify-content: center;
@@ -69,7 +68,12 @@
       box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
     }
 
-    /* Message de validation */
+    .input-field input[type="text"]:disabled {
+      background: #f0f0f0;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
     .result {
       margin-top: 1.2rem;
       text-align: center;
@@ -85,76 +89,208 @@
       color: #dc3545;
     }
 
-.theme-toggle {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  z-index: 1000;
-}
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1000;
+    }
 
-.theme-toggle .icon {
-  width: 30px;
-  height: 30px;
-  transition: transform 0.3s;
-}
-.theme-toggle .icon:hover {
-  transform: scale(1.1);
-}
+    .theme-toggle .icon {
+      width: 30px;
+      height: 30px;
+      transition: transform 0.3s;
+    }
 
-.theme-toggle .moon {
-  display: block;
-}
+    .theme-toggle .icon:hover {
+      transform: scale(1.1);
+    }
 
-.theme-toggle .sun {
-  display: none;
-}
+    .theme-toggle .moon {
+      display: block;
+    }
 
-body.dark-mode .theme-toggle .moon {
-  display: none;
-}
+    .theme-toggle .sun {
+      display: none;
+    }
 
-body.dark-mode .theme-toggle .sun {
-  display: block;
-}
+    body.dark-mode .theme-toggle .moon {
+      display: none;
+    }
 
-body.dark-mode {
-  background: #1a1a1a;
-  color: #ffffff;
-}
+    body.dark-mode .theme-toggle .sun {
+      display: block;
+    }
 
-body.dark-mode .quiz-box {
-  background: #2d2d2d;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-}
+    body.dark-mode {
+      background: #1a1a1a;
+      color: #ffffff;
+    }
 
-body.dark-mode .quiz-box h2 {
-  color: #ffffff;
-}
+    body.dark-mode .quiz-box {
+      background: #2d2d2d;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
 
-body.dark-mode .question {
-  color: #ffffff;
-}
+    body.dark-mode .quiz-box h2 {
+      color: #ffffff;
+    }
 
-body.dark-mode .input-field input[type="text"] {
-  background: #3a3a3a;
-  border-color: #555;
-  color: #ffffff;
-}
+    body.dark-mode .question {
+      color: #ffffff;
+    }
 
-body.dark-mode .input-field input[type="text"]:focus {
-  border-color: #4caf50;
-  background: #404040;
-}
+    body.dark-mode .input-field input[type="text"] {
+      background: #3a3a3a;
+      border-color: #555;
+      color: #ffffff;
+    }
 
-body.dark-mode .input-field input[type="text"]::placeholder {
-  color: #999;
-}
+    body.dark-mode .input-field input[type="text"]:focus {
+      border-color: #4caf50;
+      background: #404040;
+    }
 
+    body.dark-mode .input-field input[type="text"]::placeholder {
+      color: #999;
+    }
 
+    body.dark-mode .input-field input[type="text"]:disabled {
+      background: #252525;
+    }
+
+    .timer {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 16px 32px;
+      background: #4a4a4a;
+      color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer:hover {
+      background: #555;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .timer.warning {
+      background: #f5576c;
+      animation: pulse 1s infinite;
+    }
+
+    .timer.expired {
+      background: #c92a2a;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .lang-toggle {
+      position: fixed;
+      top: 80px;
+      left: 20px;
+      background: #4a4a4a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-toggle:hover {
+      background: #555;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .lang-toggle:active {
+      transform: translateY(0);
+    }
+
+    body.dark-mode .lang-toggle {
+      background: #3a3a3a;
+    }
+
+    body.dark-mode .lang-toggle:hover {
+      background: #4a4a4a;
+    }
+
+    .home-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #4a4a4a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .home-button:hover {
+      background: #555;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dark-mode .home-button {
+      background: #3a3a3a;
+    }
+
+    body.dark-mode .home-button:hover {
+      background: #4a4a4a;
+    }
+
+    .timer-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .home-button:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .home-button {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+      }
+      .lang-toggle {
+        padding: 12px 20px;
+        font-size: 0.85rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -165,33 +301,157 @@ body.dark-mode .input-field input[type="text"]::placeholder {
   <img src="https://img.icons8.com/ios11/512/FFFFFF/sun.png" alt="Mode jour" class="icon sun">
 </button>
 
-  <form class="quiz-box" method="post" action="{{ url_for('quiz') }}">
-    <h2>Mini Quiz</h2>
+<!-- Bouton de langue -->
+<button class="lang-toggle" id="langToggle">
+  <span id="langFlag">🇫🇷</span>
+  <span id="langText">FR</span>
+</button>
 
-    <div class="question">Devine l'image?</div>
+<!-- Button pour revenir a l'accueil -->
+<a href="{{ url_for('hello_world') }}" class="home-button">
+  <span id="homeText">Accueil</span>
+</a>
 
-    <div class="image-container">
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUWisax0zu7kRPSCarWakgaBsf5LPOE8K8rQ&s" alt="Image mystère">
-    </div>
+<!-- Timer -->
+<div class="timer-container">
+  <div class="timer" id="timer">
+    <span id="timerLabel">Timer :</span>
+    <span id="timeDisplay">5:00</span>
+  </div>
+</div>
 
-    <div class="input-field">
-      <input type="text" name="q1" placeholder="Écris ta réponse ici..." required>
-      {% if result %}
-        <div class="result {{ result_class }}">{{ result }}</div>
-      {% endif %}
-    </div>
-  </form>
+<form class="quiz-box" method="post" action="{{ url_for('quiz') }}" id="quizForm">
+  <h2 id="title">Mini Quiz</h2>
+  <div class="question" id="question">Devine l'image?</div>
+  <div class="image-container">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUWisax0zu7kRPSCarWakgaBsf5LPOE8K8rQ&s" alt="Image mystère">
+  </div>
 
-<!-- Le script pour les buttons-->
-    <script>
-        const themeToggleButton = document.querySelector('.theme-toggle');
-        const body = document.body;
+  <div class="input-field">
+    <input type="text" name="q1" id="answerInput" placeholder="Écris ta réponse ici..." required>
+    {% if result %}
+      <div class="result {{ result_class }}">{{ result }}</div>
+    {% endif %}
+  </div>
+</form>
 
-        themeToggleButton.addEventListener('click', () => {
-        body.classList.toggle('dark-mode');
-        });
-    </script>
+<script>
+  // Activer le mode dark par défaut
+  document.body.classList.add('dark-mode');
 
+  // Gestion du thème
+  const themeToggleButton = document.querySelector('.theme-toggle');
+  const body = document.body;
+  themeToggleButton.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+  });
+
+  const translations = {
+    fr: {
+      title: "Mini Quiz",
+      question: "Devine l'image?",
+      placeholder: "Écris ta réponse ici",
+      homeText: "Accueil",
+      timerLabel: "Timer :",
+      timeUp: " Temps écoulé!",
+      timeUpAlert: " Temps écoulé!",
+      langText: "FR",
+      langFlag: "Francais"
+    },
+    en: {
+      title: "Mini Quiz",
+      question: "Guess the image?",
+      placeholder: "Write your answer here...",
+      homeText: "Home",
+      timerLabel: "Timer :",
+      timeUp: "Time's up!",
+      timeUpAlert: "Time's up!",
+      langText: "EN",
+      langFlag: "English"
+    }
+  };
+
+  // Langue par défaut
+  let currentLang = localStorage.getItem('language') || 'fr';
+
+  // Fonction pour changer la langue
+  function changeLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('language', lang);
+
+    // Mettre à jour les textes
+    document.getElementById('title').textContent = translations[lang].title;
+    document.getElementById('question').textContent = translations[lang].question;
+    document.getElementById('answerInput').placeholder = translations[lang].placeholder;
+    document.getElementById('homeText').textContent = translations[lang].homeText;
+    document.getElementById('timerLabel').textContent = translations[lang].timerLabel;
+    document.getElementById('langText').textContent = translations[lang].langText;
+    document.getElementById('langFlag').textContent = translations[lang].langFlag;
+
+    // Mettre à jour l'attribut lang de la page
+    document.documentElement.lang = lang;
+  }
+
+  // Charger la langue sauvegardée au démarrage
+  changeLanguage(currentLang);
+
+  // Gestion du bouton de langue
+  document.getElementById('langToggle').addEventListener('click', () => {
+    const newLang = currentLang === 'fr' ? 'en' : 'fr';
+    changeLanguage(newLang);
+  });
+
+  const TOTAL_TIME = 300;
+  let timeLeft = TOTAL_TIME;
+  let timerInterval;
+
+  const timerElement = document.getElementById('timer');
+  const timeDisplay = document.getElementById('timeDisplay');
+  const answerInput = document.getElementById('answerInput');
+  const quizForm = document.getElementById('quizForm');
+
+  function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${minutes}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  function updateTimer() {
+    timeDisplay.textContent = formatTime(timeLeft);
+
+    if (timeLeft <= 30 && timeLeft > 0) {
+      timerElement.classList.add('warning');
+    } else if (timeLeft <= 0) {
+      timerElement.classList.remove('warning');
+      timerElement.classList.add('expired');
+    }
+
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      timeDisplay.textContent = '0:00';
+      answerInput.disabled = true;
+      answerInput.placeholder = translations[currentLang].timeUp;
+
+      quizForm.onsubmit = function(e) {
+        e.preventDefault();
+        alert(translations[currentLang].timeUpAlert);
+        return false;
+      };
+    }
+    timeLeft--;
+  }
+
+  // Démarrer le timer au chargement de la page
+  window.addEventListener('load', () => {
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
+  });
+
+  // Arrêter le timer si le formulaire est soumis à temps
+  quizForm.addEventListener('submit', () => {
+    clearInterval(timerInterval);
+  });
+</script>
 
 </body>
 </html>
