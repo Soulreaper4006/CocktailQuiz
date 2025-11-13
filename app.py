@@ -81,7 +81,31 @@ def form():
 
 @app.route('/sansalcool')
 def sans_alcool():
-    return "page sans alcool"
+    @app.route('/sansalcool')
+    def sans_alcool():
+        cocktailjson = session.get('cocktail')
+        if cocktailjson is None:
+            cocktailjson = choisirCocktail()
+            session['cocktail'] = cocktailjson
+        alcool = cocktailjson["drinks"][0]["strAlcoholic"]
+        while (alcool == "Alcoholic"):
+            cocktailjson = choisirCocktail()
+            session['cocktail'] = cocktailjson
+            alcool = cocktailjson["drinks"][0]["strAlcoholic"]
+        strIngredients = tabIngredients(cocktailjson)
+        print(strIngredients)
+
+        nbIngredients = session.get('nbIngredients')
+        if nbIngredients is None:
+            nbIngredients = len(strIngredients)
+            session['nbIngredients'] = nbIngredients
+
+        guesses = session.get('guesses')
+        if guesses is None:
+            guesses = []
+            session['guesses'] = guesses
+
+        return formulaire(cocktailjson, strIngredients, nbIngredients, guesses)
 
 #Permet d'aller voir la base de donnée sur le site
 @app.route('/tableau_score', methods=['GET','POST'])
