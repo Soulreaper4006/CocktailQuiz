@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enregistrez votre score</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header h1 {
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+
+        .quiz-case {
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            padding: 35px;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid #ccc;
+        }
+
+        .quiz-case h2 {
+            color: #444;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.6em;
+        }
+
+        .input-field input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .quiz-button {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+
+        .quiz-button:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="titre">🎉 Bravo ! Cocktail trouvé !</h1>
+    </header>
+
+    <div class="quiz-case">
+        <h2>Votre Score : {{ score }} / Votre Cocktail : {{ objet }}</h2>
+        <p>Entrez votre nom pour enregistrer votre performance et voir le classement :</p>
+
+        <form method="POST" action="{{ url_for('enregistrer_score') }}">
+
+            <input type="hidden" name="score" value="{{ score }}">
+            <input type="hidden" name="objet" value="{{ objet }}">
+
+            <div class="input-field">
+                <input type="text" name="nom" placeholder="Votre nom de joueur" required>
+            </div>
+
+            <button type="submit" class="quiz-button">Enregistrer mon score</button>
+        </form>
+
+    </div>
+</body>
+</html>
