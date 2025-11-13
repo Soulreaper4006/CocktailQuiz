@@ -44,5 +44,5 @@ def formulaire(cocktailjson,strIngredients,nbIngredients,guesses) :
             session['nbIngredients'] = nbIngredients
             correct = True
             accepted = request.cookies.get('accepted')
-        return render_template('test.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail,accepted=accepted)
-    return render_template('test.html', form=i_form,imgCocktail=imgCocktail,nbIngredients=nbIngredients,nomCocktail=nomCocktail,accepted=accepted)
+        return render_template('quizz.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail,accepted=accepted)
+    return render_template('quizz.html', form=i_form,imgCocktail=imgCocktail,nbIngredients=nbIngredients,nomCocktail=nomCocktail,accepted=accepted)
