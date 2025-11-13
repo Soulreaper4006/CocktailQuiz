@@ -30,7 +30,7 @@ def quiz():
 app.secret_key = 'Ma clé secrète'
 
 @app.route('/')
-def hello_world():  # put application's code here
+def hello_world():  # put application's code heree
     return render_template('index.html')
 
 
