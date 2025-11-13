@@ -17,27 +17,6 @@ from form import formulaire, choisirCocktail, tabIngredients
 
 app = Flask(__name__)
 
-@app.route('/alcool', methods=["GET", "POST"])
-def quiz():
-
-    result = None
-    result_class = ""
-    if request.method == "POST":
-        reponse = request.form.get("q1", "").strip().lower()
-        if reponse == "paris":
-
-            #Pour faire un test
-            score_final = 10  # Simuler le score final
-            cocktail_trouve = "Mojito"  # Simuler le cocktail trouvé
-
-            # Redirection vers la nouvelle route avec les paramètres
-            # En passant le score et l'objet dans les paramètres de l'URL.
-            return redirect(url_for('saisie_score', score=score_final, objet=cocktail_trouve))
-
-        else:
-            result = "Mauvaise réponse 😅"
-            result_class = "wrong"
-    return render_template("test.html", result=result, result_class=result_class)
 app.secret_key = 'Ma clé secrète'
 
 
