@@ -1,7 +1,7 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 from datetime import datetime
 
-from flask import Flask, render_template
+from flask import Flask, render_template, request, session
 from flask_wtf import FlaskForm
 import requests
 from wtforms import StringField
@@ -10,8 +10,7 @@ from flask_wtf.csrf import CSRFProtect, CSRFError
 import sqlite3
 
 from enregistrement import tableau_score
-from form import formulaire
-
+from form import formulaire, choisirCocktail, tabIngredients
 app = Flask(__name__)
 
 @app.route('/alcool', methods=["GET", "POST"])
@@ -39,9 +38,33 @@ def hello_world():  # put application's code heree
 
 
 
+@app.route('/form/new', methods=['POST'])
+def new_cocktail():
+    session.pop('cocktail', None)
+    session.pop('nbIngredients', None)
+    session.pop('guesses', None)
+    return redirect(url_for('form'))
 @app.route('/form', methods = ['GET','POST'])
 def form():
-    return formulaire()
+    cocktailjson = session.get('cocktail')
+    if cocktailjson is None:
+        cocktailjson = choisirCocktail()
+        session['cocktail'] = cocktailjson
+
+    strIngredients = tabIngredients(cocktailjson)
+    print(strIngredients)
+
+    nbIngredients = session.get('nbIngredients')
+    if nbIngredients is None:
+        nbIngredients = len(strIngredients)
+        session['nbIngredients'] = nbIngredients
+
+    guesses = session.get('guesses')
+    if guesses is None:
+        guesses = []
+        session['guesses'] = guesses
+
+    return formulaire(cocktailjson,strIngredients, nbIngredients,guesses)
 
 
 @app.route('/sansalcool')
