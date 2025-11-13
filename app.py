@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
 #redierct permet de rediriger vers une autre page
 #url_for permet de générer des URL pour les fonctions de vue
 
@@ -13,7 +13,7 @@ from flask_wtf.csrf import CSRFProtect, CSRFError
 import sqlite3
 
 from enregistrement import tableau_score, ajouter_joueur
-from form import formulaire
+from form import formulaire, choisirCocktail, tabIngredients
 
 app = Flask(__name__)
 
@@ -68,9 +68,33 @@ def hello_world():  # put application's code heree
 
 
 
+@app.route('/form/new', methods=['POST'])
+def new_cocktail():
+    session.pop('cocktail', None)
+    session.pop('nbIngredients', None)
+    session.pop('guesses', None)
+    return redirect(url_for('form'))
 @app.route('/form', methods = ['GET','POST'])
 def form():
-    return formulaire()
+    cocktailjson = session.get('cocktail')
+    if cocktailjson is None:
+        cocktailjson = choisirCocktail()
+        session['cocktail'] = cocktailjson
+
+    strIngredients = tabIngredients(cocktailjson)
+    print(strIngredients)
+
+    nbIngredients = session.get('nbIngredients')
+    if nbIngredients is None:
+        nbIngredients = len(strIngredients)
+        session['nbIngredients'] = nbIngredients
+
+    guesses = session.get('guesses')
+    if guesses is None:
+        guesses = []
+        session['guesses'] = guesses
+
+    return formulaire(cocktailjson,strIngredients, nbIngredients,guesses)
 
 
 @app.route('/sansalcool')

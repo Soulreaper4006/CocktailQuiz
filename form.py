@@ -1,5 +1,5 @@
 import requests
-from flask import render_template
+from flask import render_template, session
 from flask_wtf import FlaskForm
 from wtforms import StringField
 from wtforms.validators import DataRequired
@@ -7,32 +7,39 @@ from wtforms.validators import DataRequired
 
 class IngredientForm(FlaskForm):
     ingredient = StringField('ingredient', validators=[DataRequired()])
-def formulaire() :
-    # TODO stocker le cocktail quelque part pour faire en sorte qu'il ne change pas à chaque fois
-    i_form = IngredientForm()
+
+def choisirCocktail() :
     cocktail = requests.get("https://www.thecocktaildb.com/api/json/v1/1/random.php")
     cocktailjson = cocktail.json()  # Attention le cocktail change quand on refresh la page (c'est peut être pour ça la bdd ?)
     print(cocktailjson)
+    return cocktailjson
+
+def tabIngredients(cocktailjson) :
     strIngredients = []
     for i in range(1, 16):
         strIngredient = "strIngredient" + str(i)
         ingredient = cocktailjson["drinks"][0][strIngredient]
         if ingredient != None:
+            ingredient = ingredient.lower()
             strIngredients.append(ingredient)
-        else:
-            break
-    nbIngredients = len(strIngredients)
+    return strIngredients
+
+def formulaire(cocktailjson,strIngredients,nbIngredients,guesses) :
+    i_form = IngredientForm()
+    nomCocktail = cocktailjson["drinks"][0]["strDrink"]
+    imgCocktail = cocktailjson["drinks"][0]["strDrinkThumb"]
     if i_form.validate_on_submit():
         reponseUtilisateur = i_form.ingredient.data
+        if reponseUtilisateur != None :
+            reponseUtilisateur = reponseUtilisateur.lower()
         r = requests.get('https://www.thecocktaildb.com/api/json/v1/1/search.php?i=' + reponseUtilisateur)
         reponse_json = r.json()
-        # TODO correct ou pas correct
         correct = False
-        if reponseUtilisateur in strIngredients:
-            # TODO enelever l'ingrédient de la liste, afficher un message en mode "bien joué t'as trouvé un ingrédient",
+        if reponseUtilisateur in strIngredients and reponseUtilisateur not in guesses:
+            guesses.append(reponseUtilisateur)
             strIngredients.remove(reponseUtilisateur)
-            nbIngredients -= 1
+            nbIngredients = nbIngredients - 1
+            session['nbIngredients'] = nbIngredients
             correct = True
-        return render_template('form.html', form=i_form, reponse_json=reponse_json, correct=correct,
-                               nbIngredients=nbIngredients)  # TODO afficher un message "bien joué" ou "perdu"
-    return render_template('form.html', form=i_form)
+        return render_template('form.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail)
+    return render_template('form.html', form=i_form,imgCocktail=imgCocktail,nbIngredients=nbIngredients,nomCocktail=nomCocktail)
