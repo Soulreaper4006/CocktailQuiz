@@ -14,18 +14,29 @@
 
 
 <section class="section">
-    {% if correct %}
-        <p>Ingrédient {{ ingredient }} est correct, il reste {{ nbIngredients }} ingredients</p>
-    {% else %}
-        <p>Ingrédient {{ ingredient }} incorrect, il reste {{ nbIngredients }} ingredients</p>
+    {% if nbIngredients <= 0 %}
+        <p>Bien joué vous avez trouvé !</p>
+    {% elif correct is true %}
+        <p>Ingrédient correct, il reste {{ nbIngredients }} ingredients</p>
+    {% elif correct is false %}
+    <p>Ingrédient incorrect, il reste {{ nbIngredients }} ingredients</p>
     {% endif %}
+    <p>Nom du cocktail : {{ nomCocktail }}</p>
+    <img src="{{ imgCocktail }}"/>
     <p>Saisissez un ingrédient</p>
+
     {{ form.csrf_token }}
 
     <form method="POST" action="">
         {{ form.csrf_token }}
         {{ form.ingredient.label }} : {{ form.ingredient() }}
         <input type="submit" value="Go">
+    </form>
+
+<!-- bouton pour changer de cocktail -->
+    <form method="POST" action="{{ url_for('new_cocktail') }}">
+        {{ form.csrf_token }}
+        <button type="submit">Changer de cocktail</button>
     </form>
 </section>
 
