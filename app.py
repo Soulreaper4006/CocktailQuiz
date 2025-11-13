@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session, make_response
 #redierct permet de rediriger vers une autre page
 #url_for permet de générer des URL pour les fonctions de vue
 
@@ -72,7 +72,8 @@ def form():
     if guesses is None:
         guesses = []
         session['guesses'] = guesses
-
+    resp = make_response(redirect(url_for('form')))
+    resp.set_cookie('accepted', '', expires=0)
     return formulaire(cocktailjson,strIngredients, nbIngredients,guesses)
 
 
@@ -84,6 +85,21 @@ def sans_alcool():
 @app.route('/tableau_score', methods=['GET','POST'])
 def tableau():
     return tableau_score()
+@app.route('/accept')
+def accept():
+    # Crée une réponse qui redirige vers la page principale
+    resp = make_response(redirect(url_for('form')))
+    # Ajoute un cookie 'accepted' valable 30 jours
+    resp.set_cookie('accepted', 'true', max_age=30*24*60*60)
+    return resp
+@app.route('/reset')
+def reset():
+    session['accepted'] = True
+    session.pop('cocktail', None)
+    session.pop('nbIngredients', None)
+    session.pop('guesses', None)
+
+    return redirect(url_for('form'))
 
 if __name__ == "__main__":
     app.run(True)

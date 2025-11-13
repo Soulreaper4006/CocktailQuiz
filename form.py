@@ -3,6 +3,7 @@ from flask import render_template, session
 from flask_wtf import FlaskForm
 from wtforms import StringField
 from wtforms.validators import DataRequired
+from flask import request
 
 
 class IngredientForm(FlaskForm):
@@ -25,6 +26,7 @@ def tabIngredients(cocktailjson) :
     return strIngredients
 
 def formulaire(cocktailjson,strIngredients,nbIngredients,guesses) :
+    accepted =""
     i_form = IngredientForm()
     nomCocktail = cocktailjson["drinks"][0]["strDrink"]
     imgCocktail = cocktailjson["drinks"][0]["strDrinkThumb"]
@@ -41,5 +43,6 @@ def formulaire(cocktailjson,strIngredients,nbIngredients,guesses) :
             nbIngredients = nbIngredients - 1
             session['nbIngredients'] = nbIngredients
             correct = True
-        return render_template('test.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail)
-    return render_template('test.html', form=i_form,imgCocktail=imgCocktail,nbIngredients=nbIngredients,nomCocktail=nomCocktail)
+            accepted = request.cookies.get('accepted')
+        return render_template('quizz.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail,accepted=accepted)
+    return render_template('quizz.html', form=i_form,imgCocktail=imgCocktail,nbIngredients=nbIngredients,nomCocktail=nomCocktail,accepted=accepted)
