@@ -44,11 +44,194 @@
             color: #888;
             margin-top: 50px;
         }
+
+        .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1000;
+    }
+
+    .theme-toggle .icon {
+      width: 30px;
+      height: 30px;
+      transition: transform 0.3s;
+    }
+
+    .theme-toggle .icon:hover {
+      transform: scale(1.1);
+    }
+
+    .theme-toggle .moon {
+      display: block;
+    }
+
+    .theme-toggle .sun {
+      display: none;
+    }
+
+    body.dark-mode .theme-toggle .moon {
+      display: none;
+    }
+
+    body.dark-mode .theme-toggle .sun {
+      display: block;
+    }
+
+    body.dark-mode {
+      background: #1a1a1a;
+      color: #ffffff;
+    }
+
+    body.dark-mode .quiz-box {
+      background: #2d2d2d;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    body.dark-mode .quiz-box h2 {
+      color: #ffffff;
+    }
+
+    body.dark-mode .question {
+      color: #ffffff;
+    }
+
+    body.dark-mode .input-field input[type="text"] {
+      background: #3a3a3a;
+      border-color: #555;
+      color: #ffffff;
+    }
+
+    body.dark-mode .input-field input[type="text"]:focus {
+      border-color: #4caf50;
+      background: #404040;
+    }
+
+    body.dark-mode .input-field input[type="text"]::placeholder {
+      color: #999;
+    }
+
+    body.dark-mode .input-field input[type="text"]:disabled {
+      background: #252525;
+    }
+.lang-toggle {
+      position: fixed;
+      top: 80px;
+      left: 20px;
+      background: #4a4a4a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-toggle:hover {
+      background: #555;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .lang-toggle:active {
+      transform: translateY(0);
+    }
+
+    body.dark-mode .lang-toggle {
+      background: #3a3a3a;
+    }
+
+    body.dark-mode .lang-toggle:hover {
+      background: #4a4a4a;
+    }
+
+    .home-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #4a4a4a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .home-button:hover {
+      background: #555;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dark-mode .home-button {
+      background: #3a3a3a;
+    }
+
+    body.dark-mode .home-button:hover {
+      background: #4a4a4a;
+    }
+
+    body.dark-mode h1 {
+        text-align: center;
+        color: #ffffff;
+        margin-bottom: 30px;
+    }
+
+    body.dark-mode .score-table th {
+            background-color: #93bfea; /* Gris de vos boutons */
+            color: white;
+            text-transform: uppercase;
+        }
+
+    body.dark-mode .score-table {
+      background-color: white;
+      color: #000000;
+    }
+
+
+
     </style>
 </head>
 <body>
 
     <h1>Tableau des scores</h1>
+
+            <!-- Button pour changer de theme -->
+        <button class="theme-toggle">
+          <img src="https://cdn-icons-png.flaticon.com/512/61/61412.png" alt="Mode nuit" class="icon moon">
+          <img src="https://img.icons8.com/ios11/512/FFFFFF/sun.png" alt="Mode jour" class="icon sun">
+        </button>
+
+        <!-- Bouton de langue -->
+        <button class="lang-toggle" id="langToggle">
+          <span id="langFlag">🇫🇷</span>
+          <span id="langText">FR</span>
+        </button>
+
+        <!-- Button pour revenir a l'accueil -->
+        <a href="{{ url_for('hello_world') }}" class="home-button">
+          <span id="homeText">Accueil</span>
+        </a>
 
     {% if joueur %}
 
@@ -76,6 +259,72 @@
     {% else %}
         <p class="no-data">Aucun joueur enregistré.</p>
     {% endif %}
+
+    <script>
+  // Activer le mode dark par défaut
+  document.body.classList.add('dark-mode');
+
+  // Gestion du thème
+  const themeToggleButton = document.querySelector('.theme-toggle');
+  const body = document.body;
+  themeToggleButton.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+  });
+
+  const translations = {
+    fr: {
+      title: "Mini Quiz",
+      question: "Devine l'image?",
+      placeholder: "Écris ta réponse ici",
+      homeText: "Accueil",
+      timerLabel: "Timer :",
+      timeUp: " Temps écoulé!",
+      timeUpAlert: " Temps écoulé!",
+      langText: "FR",
+      langFlag: "Francais"
+    },
+    en: {
+      title: "Mini Quiz",
+      question: "Guess the image?",
+      placeholder: "Write your answer here...",
+      homeText: "Home",
+      timerLabel: "Timer :",
+      timeUp: "Time's up!",
+      timeUpAlert: "Time's up!",
+      langText: "EN",
+      langFlag: "English"
+    }
+  };
+
+  // Langue par défaut
+  let currentLang = localStorage.getItem('language') || 'fr';
+
+  // Fonction pour changer la langue
+  function changeLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('language', lang);
+
+    // Mettre à jour les textes
+    document.getElementById('title').textContent = translations[lang].title;
+    document.getElementById('question').textContent = translations[lang].question;
+    document.getElementById('answerInput').placeholder = translations[lang].placeholder;
+    document.getElementById('homeText').textContent = translations[lang].homeText;
+    document.getElementById('timerLabel').textContent = translations[lang].timerLabel;
+    document.getElementById('langText').textContent = translations[lang].langText;
+    document.getElementById('langFlag').textContent = translations[lang].langFlag;
+
+    // Mettre à jour l'attribut lang de la page
+    document.documentElement.lang = lang;
+  }
+
+  // Charger la langue sauvegardée au démarrage
+  changeLanguage(currentLang);
+
+  // Gestion du bouton de langue
+  document.getElementById('langToggle').addEventListener('click', () => {
+    const newLang = currentLang === 'fr' ? 'en' : 'fr';
+    changeLanguage(newLang);
+  });</script>
 
 </body>
 </html>
