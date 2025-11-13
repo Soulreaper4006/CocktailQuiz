@@ -59,5 +59,3 @@ def tableau_score():
         conn.close()
     return render_template('tableau.html', joueur=joueur)
 
-if __name__ == '__main__':
-    init_db()

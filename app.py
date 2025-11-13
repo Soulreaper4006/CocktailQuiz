@@ -12,12 +12,13 @@ from wtforms.validators import DataRequired
 from flask_wtf.csrf import CSRFProtect, CSRFError
 import sqlite3
 
-from enregistrement import tableau_score, ajouter_joueur
+from enregistrement import tableau_score, ajouter_joueur, init_db
 from form import formulaire, choisirCocktail, tabIngredients
 
 app = Flask(__name__)
 
 app.secret_key = 'Ma clé secrète'
+init_db() # Initialisation de la base de données, elle sera créée à chaque fois que l'application démarre
 
 
 @app.route('/saisie_score', methods=['GET'])
@@ -43,6 +44,7 @@ def enregistrer_score():
 @app.route('/')
 def hello_world():  # put application's code heree
     return render_template('index.html')
+
 
 
 
@@ -102,4 +104,4 @@ def reset():
     return redirect(url_for('form'))
 
 if __name__ == "__main__":
-    app.run(True)
+    app.run(debug=True)
