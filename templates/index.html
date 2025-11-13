@@ -13,7 +13,7 @@
             justify-content: center;
             min-height: 100vh;
             margin: 0;
-            background-color: #f4f4f4; /* Fond léger pour mieux voir la "case" */
+            background-color: #f4f4f4;
         }
 
         header h1 {
@@ -23,15 +23,13 @@
             text-align: center;
         }
 
-        /* --- Style de la Case (Div) --- */
         .quiz-case {
-            background-color: #e0e0e0; /* Couleur grise pour la case */
+            background-color: #e0e0e0;
             border-radius: 10px;
             padding: 35px;
             text-align: center;
             width: 90%;
             max-width: 500px;
-            /* Style d'ombre (shadow) pour la case */
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             border: 1px solid #ccc;
         }
@@ -43,114 +41,100 @@
             font-size: 1.6em;
         }
 
-        /* --- Styles des Boutons Sympas --- */
         .button-container {
             display: flex;
             justify-content: space-around;
             margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .quiz-button {
-            background-color: #6c757d; /* Gris un peu plus foncé */
-            color: #444;
+            background-color: #6c757d;
+            color: #fff;
             border: none;
             padding: 12px 25px;
             margin: 0 10px;
             border-radius: 5px;
             cursor: pointer;
             font-size: 1.1em;
-            transition: background-color 0.3s ease, transform 0.1s ease; /* Transition sympa */
-            /* Ombre portée légère pour les boutons */
+            transition: background-color 0.3s ease, transform 0.1s ease;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
 
         .quiz-button:hover {
-            background-color: #5a6268; /* Changement de couleur au survol */
-            /* Petite transformation au survol pour un effet "cliquable" */
+            background-color: #5a6268;
             transform: translateY(-2px);
             box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
         }
 
         .quiz-button:active {
-            transform: translateY(0); /* Retour à la position normale quand on clique */
+            transform: translateY(0);
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
+
         .theme-toggle {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  z-index: 1000;
-}
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1000;
+        }
 
-.theme-toggle .icon {
-  width: 30px;
-  height: 30px;
-  transition: transform 0.3s;
-}
-.theme-toggle .icon:hover {
-  transform: scale(1.1);
-}
+        .theme-toggle .icon {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.3s;
+        }
 
-.theme-toggle .moon {
-  display: block;
-}
+        .theme-toggle .icon:hover {
+            transform: scale(1.1);
+        }
 
-.theme-toggle .sun {
-  display: none;
-}
+        .theme-toggle .moon {
+            display: block;
+        }
 
-body.dark-mode .theme-toggle .moon {
-  display: none;
-}
+        .theme-toggle .sun {
+            display: none;
+        }
 
-body.dark-mode .theme-toggle .sun {
-  display: block;
-}
+        body.dark-mode .theme-toggle .moon {
+            display: none;
+        }
 
-body.dark-mode {
-  background: #1a1a1a;
-  color: #ffffff;
-}
+        body.dark-mode .theme-toggle .sun {
+            display: block;
+        }
 
-body.dark-mode .quiz-case {
-  background: #2d2d2d;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-    border-color: #2d2d2d;
-}
+        body.dark-mode {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
 
-body.dark-mode .quiz-case h2 {
-  color: #ffffff;
-}
+        body.dark-mode .quiz-case {
+            background: #2d2d2d;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            border-color: #2d2d2d;
+        }
 
-body.dark-mode .quiz-button {
-  color: #ffffff;
-    background: #424141;
-}
+        body.dark-mode .quiz-case h2 {
+            color: #ffffff;
+        }
 
-body.dark-mode .titre{
-    color: #ffffff;
-}
+        body.dark-mode .quiz-button {
+            color: #ffffff;
+            background: #424141;
+        }
 
-body.dark-mode .input-field input[type="text"] {
-  background: #3a3a3a;
-  border-color: #555;
-  color: #ffffff;
-}
+        body.dark-mode .titre {
+            color: #ffffff;
+        }
 
-body.dark-mode .input-field input[type="text"]:focus {
-  border-color: #4caf50;
-  background: #404040;
-}
-
-body.dark-mode .input-field input[type="text"]::placeholder {
-  color: #999;
-}
-
-.score-button {
+        .score-button {
             position: fixed;
             left: 20px;
             bottom: 20px;
@@ -159,30 +143,74 @@ body.dark-mode .input-field input[type="text"]::placeholder {
             font-size: 0.95em;
         }
 
+        .lang-toggle {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: #4a4a4a;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-toggle:hover {
+            background: #555;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .lang-toggle:active {
+            transform: translateY(0);
+        }
+
+        body.dark-mode .lang-toggle {
+            background: #3a3a3a;
+        }
+
+        body.dark-mode .lang-toggle:hover {
+            background: #4a4a4a;
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <h1 class="titre">Bienvenue dans le quiz des alcooliques pour les nul</h1>
+        <h1 class="titre" id="pageTitle">Bienvenue dans le quiz des alcooliques pour les nul</h1>
     </header>
     <button class="theme-toggle">
   <img src="https://cdn-icons-png.flaticon.com/512/61/61412.png" alt="Mode nuit" class="icon moon">
   <img src="https://img.icons8.com/ios11/512/FFFFFF/sun.png" alt="Mode jour" class="icon sun">
 </button>
 
-    <div class="quiz-case">
+   <button class="lang-toggle" id="langToggle">
+        <span id="langFlag">🇫🇷</span>
+        <span id="langText">FR</span>
+   </button>
 
-        <h2>Êtes-vous prêt à commencer le test ?</h2>
+    <div class="quiz-case">
+        <h2 id="welcomeText">Êtes-vous prêt à commencer le test ?</h2>
 
         <div class="button-container">
-            <a href={{ url_for('quiz') }}>
-                <button class="quiz-button">Commencer le Quiz alcool</button></a>
-            <a href={{ url_for('sans_alcool') }}>
-                <button class="quiz-button">Commencer le Quiz sans alcool</button></a>
+            <a href="{{ url_for('quiz') }}">
+                <button class="quiz-button" id="btnAlcohol">Commencer le Quiz alcool</button>
+            </a>
+            <a href="{{ url_for('sans_alcool') }}">
+                <button class="quiz-button" id="btnNoAlcohol">Commencer le Quiz sans alcool</button>
+            </a>
         </div>
-        <a href="/tableau_score" class="quiz-button score-button">Voir le tableau des scores</a>
-
+        <a href="/tableau_score">
+            <button class="quiz-button score-button" id="btnScores">Voir le tableau des scores</button>
+        </a>
     </div>
 <script>
         document.body.classList.add('dark-mode');
@@ -190,6 +218,57 @@ body.dark-mode .input-field input[type="text"]::placeholder {
         const body = document.body;
         themeToggleButton.addEventListener('click', () => {
         body.classList.toggle('dark-mode');
+        });
+
+       const translations = {
+            fr: {
+                pageTitle: "Bienvenue dans le quiz des alcooliques pour les nul",
+                welcomeText: "Êtes-vous prêt à commencer le test ?",
+                btnAlcohol: "Commencer le Quiz alcool",
+                btnNoAlcohol: "Commencer le Quiz sans alcool",
+                btnScores: "Voir le tableau des scores",
+                langText: "FR",
+                langFlag: "Francais"
+            },
+            en: {
+                pageTitle: "Welcome to the Alcoholic Quiz for Dummies",
+                welcomeText: "Are you ready to start the test?",
+                btnAlcohol: "Start Alcohol Quiz",
+                btnNoAlcohol: "Start Non-Alcohol Quiz",
+                btnScores: "View Scoreboard",
+                langText: "EN",
+                langFlag: "English"
+            }
+        };
+
+        // Langue par défaut
+        let currentLang = localStorage.getItem('language') || 'fr';
+
+        // Fonction pour changer la langue
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
+
+            // Mettre à jour les textes
+            document.getElementById('pageTitle').textContent = translations[lang].pageTitle;
+            document.getElementById('welcomeText').textContent = translations[lang].welcomeText;
+            document.getElementById('btnAlcohol').textContent = translations[lang].btnAlcohol;
+            document.getElementById('btnNoAlcohol').textContent = translations[lang].btnNoAlcohol;
+            document.getElementById('btnScores').textContent = translations[lang].btnScores;
+            document.getElementById('langText').textContent = translations[lang].langText;
+            document.getElementById('langFlag').textContent = translations[lang].langFlag;
+
+            // Mettre à jour l'attribut lang de la page
+            document.documentElement.lang = lang;
+        }
+
+        // Charger la langue sauvegardée au démarrage
+        changeLanguage(currentLang);
+
+        // Gestion du bouton de langue
+        document.getElementById('langToggle').addEventListener('click', () => {
+            const newLang = currentLang === 'fr' ? 'en' : 'fr';
+            changeLanguage(newLang);
         });
     </script>
 </body>
