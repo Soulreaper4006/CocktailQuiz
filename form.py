@@ -41,5 +41,5 @@ def formulaire(cocktailjson,strIngredients,nbIngredients,guesses) :
             nbIngredients = nbIngredients - 1
             session['nbIngredients'] = nbIngredients
             correct = True
-        return render_template('form.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail)
-    return render_template('form.html', form=i_form,imgCocktail=imgCocktail,nbIngredients=nbIngredients,nomCocktail=nomCocktail)
+        return render_template('test.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail)
+    return render_template('test.html', form=i_form,imgCocktail=imgCocktail,nbIngredients=nbIngredients,nomCocktail=nomCocktail)
