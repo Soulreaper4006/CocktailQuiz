@@ -540,7 +540,7 @@
     {{ form.csrf_token }}
 
 
-
+    {% if alcoholic is true %}
     <!-- Formulaire pour changer de cocktail -->
     <form method="POST" action="{{ url_for('new_cocktail') }}">
       {{ form.csrf_token }}
@@ -548,6 +548,16 @@
         Changer de cocktail
       </button>
     </form>
+    {% else %}
+        <!-- Formulaire pour changer de cocktail -->
+    <form method="POST" action="{{ url_for('new_cocktail_without_alcohol') }}">
+      {{ form.csrf_token }}
+      <button type="submit" class="change-cocktail-btn" id="changeCocktailBtn">
+        Changer de cocktail
+      </button>
+    </form>
+
+    {% endif %}
   </div>
 </div>
 

@@ -55,6 +55,13 @@ def new_cocktail():
     session.pop('nbIngredients', None)
     session.pop('guesses', None)
     return redirect(url_for('form'))
+
+@app.route('/form/newwithoutalcohol', methods=['POST'])
+def new_cocktail_without_alcohol():
+    session.pop('cocktail', None)
+    session.pop('nbIngredients', None)
+    session.pop('guesses', None)
+    return redirect(url_for('sans_alcool'))
 @app.route('/form', methods = ['GET','POST'])
 def form():
     cocktailjson = session.get('cocktail')
@@ -86,7 +93,7 @@ def sans_alcool():
        cocktailjson = choisirCocktail()
        session['cocktail'] = cocktailjson
     alcool = cocktailjson["drinks"][0]["strAlcoholic"]
-    while (alcool == "Alcoholic"):
+    while (alcool != "Non alcoholic"):
         cocktailjson = choisirCocktail()
         session['cocktail'] = cocktailjson
         alcool = cocktailjson["drinks"][0]["strAlcoholic"]

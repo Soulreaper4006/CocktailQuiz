@@ -30,6 +30,8 @@ def formulaire(cocktailjson,strIngredients,nbIngredients,guesses) :
     i_form = IngredientForm()
     nomCocktail = cocktailjson["drinks"][0]["strDrink"]
     imgCocktail = cocktailjson["drinks"][0]["strDrinkThumb"]
+    alcoholic = cocktailjson["drinks"][0]["strAlcoholic"]
+    alcoholic = alcoholic == "Alcoholic"
     if i_form.validate_on_submit():
         reponseUtilisateur = i_form.ingredient.data
         if reponseUtilisateur != None :
@@ -51,5 +53,6 @@ def formulaire(cocktailjson,strIngredients,nbIngredients,guesses) :
 
             correct = True
             accepted = request.cookies.get('accepted')
-        return render_template('quizz.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail,accepted=accepted)
-    return render_template('quizz.html', form=i_form,imgCocktail=imgCocktail,nbIngredients=nbIngredients,nomCocktail=nomCocktail,accepted=accepted)
+
+        return render_template('quizz.html', form=i_form, reponse_json=reponse_json, correct=correct,nbIngredients=nbIngredients,imgCocktail=imgCocktail,nomCocktail=nomCocktail,accepted=accepted,alcoholic=alcoholic)
+    return render_template('quizz.html', form=i_form,imgCocktail=imgCocktail,nbIngredients=nbIngredients,nomCocktail=nomCocktail,accepted=accepted,alcoholic=alcoholic)
