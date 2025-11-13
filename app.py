@@ -9,6 +9,7 @@ from wtforms.validators import DataRequired
 from flask_wtf.csrf import CSRFProtect, CSRFError
 import sqlite3
 
+from enregistrement import BD_CHEMIN
 from form import formulaire
 
 app = Flask(__name__)
@@ -43,6 +44,19 @@ def form():
 @app.route('/sansalcool')
 def sans_alcool():
     return "page sans alcool"
+
+#Permet d'aller voir la base de donnée sur le site
+@app.route('/tableau_score', methods=['GET','POST'])
+def tableau_score():
+    conn = sqlite3.connect(BD_CHEMIN, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    try:
+        cur = conn.execute('SELECT * FROM Joueur ORDER BY score DESC') # Récupère tous les joueurs triés par score décroissant
+        rows = cur.fetchall() # Récupère toutes les lignes du résultat
+        joueur = [dict(row) for row in rows] # Convertit chaque ligne en dictionnaire pour faciliter l'accès dans le template
+    finally:
+        conn.close()
+    return render_template('tableau.html', joueur=joueur)
 
 if __name__ == "__main__":
     app.run(True)

@@ -75,6 +75,16 @@
             transform: translateY(0); /* Retour à la position normale quand on clique */
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
+
+        .score-button {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            padding: 10px 16px;
+            font-size: 0.95em;
+        }
+
     </style>
 </head>
 <body>
@@ -92,6 +102,7 @@
 
             <button class="quiz-button">Règles du Jeu</button>
         </div>
+        <a href="/tableau_score" class="quiz-button score-button">Voir le tableau des scores</a>
 
     </div>
 
