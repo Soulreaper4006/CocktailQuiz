@@ -367,81 +367,79 @@
         font-size: 0.85rem;
       }
     }
+
     .popup {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
 
-        .popup-content {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 0 20px rgba(0,0,0,0.2);
-            color:black
-        }
+    .popup-content {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      color: black;
+    }
 
-        /* ---- BOUTEILLE ---- */
-        .bottle {
-            position: relative;
-            width: 80px;
-            height: 180px;
-            border: 4px solid #555;
-            border-radius: 30px 30px 10px 10px;
-            margin: 20px auto;
-            overflow: hidden;
-            cursor: pointer;
-            background: linear-gradient(to bottom, #e0e0e0 0%, #f9f9f9 100%);
-        }
+    .popup-content p {
+      color: black;
+      font-weight: 600;
+    }
 
-        .bottle::before {
-            content: '';
-            position: absolute;
-            top: -25px;
-            left: 25%;
-            width: 50%;
-            height: 25px;
-            background: #555;
-            border-radius: 10px 10px 0 0;
-        }
+    .bottle {
+      position: relative;
+      width: 80px;
+      height: 180px;
+      border: 4px solid #555;
+      border-radius: 30px 30px 10px 10px;
+      margin: 20px auto;
+      overflow: hidden;
+      cursor: pointer;
+      background: linear-gradient(to bottom, #e0e0e0 0%, #f9f9f9 100%);
+    }
 
-        .liquid {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, royalblue, deepskyblue);
-            transition: height 2s ease-in-out;
-        }
+    .bottle::before {
+      content: '';
+      position: absolute;
+      top: -25px;
+      left: 25%;
+      width: 50%;
+      height: 25px;
+      background: #555;
+      border-radius: 10px 10px 0 0;
+    }
 
-        .bottle.empty .liquid {
-            height: 0%;
-        }
+    .liquid {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, royalblue, deepskyblue);
+      transition: height 2s ease-in-out;
+    }
 
-        .bottle-label {
-            position: absolute;
-            width: 100%;
-            top: 45%;
-            text-align: center;
-            font-weight: bold;
-            color: black;
-            font-size: 16px;
-            pointer-events: none;
-        }
+    .bottle.empty .liquid {
+      height: 0%;
+    }
 
-        a.reset {
-            display: inline-block;
-            margin-top: 20px;
-            text-decoration: none;
-            color: #555;
-            font-weight: bold;
-        }
+    .bottle-label {
+      position: absolute;
+      width: 100%;
+      top: 45%;
+      text-align: center;
+      font-weight: bold;
+      color: black;
+      font-size: 16px;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -454,19 +452,20 @@
 
 <!-- Bouton de langue -->
 <button class="lang-toggle" id="langToggle">
-  <span id="langFlag">fr</span>
+  <span id="langFlag">🇫🇷</span>
   <span id="langText">FR</span>
 </button>
 
 <!-- Button pour revenir a l'accueil -->
 <a href="{{ url_for('hello_world') }}" class="home-button">
+  <span>🏠</span>
   <span id="homeText">Accueil</span>
 </a>
 
 <!-- Timer -->
 <div class="timer-container">
   <div class="timer" id="timer">
-    <span id="timerLabel">Timer :</span>
+    <span id="timerLabel">⏱️ Timer :</span>
     <span id="timeDisplay">5:00</span>
   </div>
 </div>
@@ -479,32 +478,33 @@
   </p>
 
   <div class="question" id="question">Devine les ingrédients du cocktail</div>
-    <p>Nom du cocktail : {{ nomCocktail }}</p>
-    {% if nbIngredients <= 0 %}
-        {% if not accepted %}
-    <div class="popup">
+
+  <!-- Popup de fin de jeu (avec alcool) -->
+  {% if nbIngredients <= 0 %}
+    {% if not accepted %}
+      <div class="popup">
         <div class="popup-content">
-            <p>A consommer avec moderation.</p>
-            <p>Pour continuer buvez de l'eau (clickez sur la bouteille)</p>
+          <p id="moderationText">À consommer avec modération.</p>
+          <p id="drinkWaterText">Pour continuer buvez de l'eau (cliquez sur la bouteille)</p>
 
-            <div class="bottle" id="bottle">
-                <div class="liquid"></div>
-                <div class="bottle-label">Eau</div>
-            </div>
+          <div class="bottle" id="bottle">
+            <div class="liquid"></div>
+            <div class="bottle-label" id="bottleLabel">Eau</div>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <script>
+      <script>
         const bottle = document.getElementById("bottle");
         bottle.addEventListener("click", () => {
-            bottle.classList.add("empty"); // animation de vidage
-            setTimeout(() => {
-                window.location.href = "{{ url_for('reset') }}"; // redirige après animation
-            }, 2000); // attend 2 secondes avant de rediriger
+          bottle.classList.add("empty");
+          setTimeout(() => {
+            window.location.href = "{{ url_for('reset') }}";
+          }, 2000);
         });
-    </script>
+      </script>
     {% endif %}
-    {% endif %}
+  {% endif %}
 
   <!-- Messages de statut -->
   {% if nbIngredients <= 0 %}
@@ -529,36 +529,31 @@
     <!-- Formulaire pour deviner l'ingrédient -->
     <form method="POST" action="{{ url_for('form') }}" class="ingredient-form" id="ingredientForm">
       {{ form.csrf_token }}
-      <label for="ingredient" id="ingredientLabel">{{ form.ingredient.label }}</label>
+      <label for="ingredient" id="ingredientLabel">Ingrédient :</label>
       {{ form.ingredient(id="ingredient") }}
       <input type="submit" value="Valider" id="submitBtn">
     </form>
-    {{ form.csrf_token }}
 
-
-    {% if alcoholic is true %}
     <!-- Formulaire pour changer de cocktail -->
-    <form method="POST" action="{{ url_for('new_cocktail') }}">
-      {{ form.csrf_token }}
-      <button type="submit" class="change-cocktail-btn" id="changeCocktailBtn">
-        Changer de cocktail
-      </button>
-    </form>
+    {% if alcoholic is true %}
+      <form method="POST" action="{{ url_for('new_cocktail') }}">
+        {{ form.csrf_token }}
+        <button type="submit" class="change-cocktail-btn" id="changeCocktailBtn">
+          Changer de cocktail
+        </button>
+      </form>
     {% else %}
-        <!-- Formulaire pour changer de cocktail -->
-    <form method="POST" action="{{ url_for('new_cocktail_without_alcohol') }}">
-      {{ form.csrf_token }}
-      <button type="submit" class="change-cocktail-btn" id="changeCocktailBtn">
-        Changer de cocktail
-      </button>
-    </form>
-
+      <form method="POST" action="{{ url_for('new_cocktail_without_alcohol') }}">
+        {{ form.csrf_token }}
+        <button type="submit" class="change-cocktail-btn" id="changeCocktailBtn">
+          Changer de cocktail
+        </button>
+      </form>
     {% endif %}
   </div>
 </div>
 
 <script>
-
   // Activer le mode dark par défaut
   document.body.classList.add('dark-mode');
 
@@ -569,6 +564,7 @@
     body.classList.toggle('dark-mode');
   });
 
+  // ==================== TRADUCTION ====================
   const translations = {
     fr: {
       title: "Quiz Cocktails",
@@ -578,15 +574,15 @@
       submitBtn: "Valider",
       changeCocktailBtn: "Changer de cocktail",
       completeMessage: "Bien joué vous avez trouvé !",
-      correctMessage: "Ingrédient correct, il reste",
-      incorrectMessage: "Ingrédient incorrect, il reste",
-      ingredients: "ingredient(s)",
+      moderationText: "À consommer avec modération.",
+      drinkWaterText: "Pour continuer buvez de l'eau (cliquez sur la bouteille)",
+      bottleLabel: "Eau",
       homeText: "Accueil",
-      timerLabel: " Timer :",
-      timeUp: " Temps écoulé!",
-      timeUpAlert: "Temps écoulé! Vous ne pouvez plus répondre.",
+      timerLabel: "⏱️ Timer :",
+      timeUp: "⏰ Temps écoulé!",
+      timeUpAlert: "⏰ Temps écoulé! Vous ne pouvez plus répondre.",
       langText: "FR",
-      langFlag: "fr",
+      langFlag: "🇫🇷"
     },
     en: {
       title: "Cocktails Quiz",
@@ -596,15 +592,15 @@
       submitBtn: "Submit",
       changeCocktailBtn: "Change cocktail",
       completeMessage: "Well done, you found it!",
-      correctMessage: "Correct ingredient, remaining",
-      incorrectMessage: "Incorrect ingredient, remaining",
-      ingredients: "ingredient(s)",
+      moderationText: "Drink responsibly.",
+      drinkWaterText: "To continue drink water (click on the bottle)",
+      bottleLabel: "Water",
       homeText: "Home",
-      timerLabel: "Timer :",
-      timeUp: "Time's up!",
-      timeUpAlert: "Time's up! You can no longer answer.",
+      timerLabel: "⏱️ Timer:",
+      timeUp: "⏰ Time's up!",
+      timeUpAlert: "⏰ Time's up! You can no longer answer.",
       langText: "EN",
-      langFlag: "en"
+      langFlag: "🇬🇧"
     }
   };
 
@@ -630,11 +626,15 @@
 
     // Messages de statut (si présents)
     const completeMsg = document.getElementById('completeMessage');
-    const correctMsg = document.getElementById('correctMessage');
-    const incorrectMsg = document.getElementById('incorrectMessage');
-
     if (completeMsg) completeMsg.textContent = translations[lang].completeMessage;
-    // Les messages correct/incorrect contiennent des nombres dynamiques, donc on ne les traduit pas complètement
+
+    // Popup de modération (si présente)
+    const moderationText = document.getElementById('moderationText');
+    const drinkWaterText = document.getElementById('drinkWaterText');
+    const bottleLabel = document.getElementById('bottleLabel');
+    if (moderationText) moderationText.textContent = translations[lang].moderationText;
+    if (drinkWaterText) drinkWaterText.textContent = translations[lang].drinkWaterText;
+    if (bottleLabel) bottleLabel.textContent = translations[lang].bottleLabel;
 
     // Mettre à jour l'attribut lang de la page
     document.documentElement.lang = lang;
