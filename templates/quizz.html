@@ -564,43 +564,50 @@
     body.classList.toggle('dark-mode');
   });
 
-  // ==================== TRADUCTION ====================
   const translations = {
     fr: {
       title: "Quiz Cocktails",
       question: "Devine les ingrédients du cocktail",
       cocktailNameText: "Nom du cocktail :",
       ingredientLabel: "Ingrédient :",
+      ingredientPlaceholder: "Entrez un ingrédient...",
       submitBtn: "Valider",
       changeCocktailBtn: "Changer de cocktail",
       completeMessage: "Bien joué vous avez trouvé !",
+      correctMessage: "Ingrédient correct, il reste",
+      incorrectMessage: "Ingrédient incorrect, il reste",
+      ingredients: "ingrédient(s)",
       moderationText: "À consommer avec modération.",
       drinkWaterText: "Pour continuer buvez de l'eau (cliquez sur la bouteille)",
       bottleLabel: "Eau",
       homeText: "Accueil",
-      timerLabel: "⏱️ Timer :",
-      timeUp: "⏰ Temps écoulé!",
-      timeUpAlert: "⏰ Temps écoulé! Vous ne pouvez plus répondre.",
+      timerLabel: " Timer :",
+      timeUp: "Temps écoulé!",
+      timeUpAlert: "Temps écoulé! Vous ne pouvez plus répondre.",
       langText: "FR",
-      langFlag: "🇫🇷"
+      langFlag: "fr"
     },
     en: {
       title: "Cocktails Quiz",
       question: "Guess the cocktail ingredients",
       cocktailNameText: "Cocktail name:",
       ingredientLabel: "Ingredient:",
+      ingredientPlaceholder: "Enter an ingredient...",
       submitBtn: "Submit",
       changeCocktailBtn: "Change cocktail",
       completeMessage: "Well done, you found it!",
+      correctMessage: "Correct ingredient, remaining",
+      incorrectMessage: "Incorrect ingredient, remaining",
+      ingredients: "ingredient(s)",
       moderationText: "Drink responsibly.",
       drinkWaterText: "To continue drink water (click on the bottle)",
       bottleLabel: "Water",
       homeText: "Home",
-      timerLabel: "⏱️ Timer:",
-      timeUp: "⏰ Time's up!",
-      timeUpAlert: "⏰ Time's up! You can no longer answer.",
+      timerLabel: "Timer:",
+      timeUp: "Time's up!",
+      timeUpAlert: "Time's up! You can no longer answer.",
       langText: "EN",
-      langFlag: "🇬🇧"
+      langFlag: "en"
     }
   };
 
@@ -617,6 +624,7 @@
     document.getElementById('question').textContent = translations[lang].question;
     document.getElementById('cocktailNameText').textContent = translations[lang].cocktailNameText;
     document.getElementById('ingredientLabel').textContent = translations[lang].ingredientLabel;
+    document.getElementById('ingredient').placeholder = translations[lang].ingredientPlaceholder;
     document.getElementById('submitBtn').value = translations[lang].submitBtn;
     document.getElementById('changeCocktailBtn').textContent = translations[lang].changeCocktailBtn;
     document.getElementById('homeText').textContent = translations[lang].homeText;
@@ -626,7 +634,31 @@
 
     // Messages de statut (si présents)
     const completeMsg = document.getElementById('completeMessage');
-    if (completeMsg) completeMsg.textContent = translations[lang].completeMessage;
+    if (completeMsg) {
+      completeMsg.textContent = translations[lang].completeMessage;
+    }
+
+    // Messages correct/incorrect avec gestion du nombre d'ingrédients
+    const correctMsg = document.getElementById('correctMessage');
+    const incorrectMsg = document.getElementById('incorrectMessage');
+
+    if (correctMsg) {
+      // Extraire le nombre d'ingrédients du texte actuel
+      const match = correctMsg.textContent.match(/\d+/);
+      if (match) {
+        const nbIngredients = match[0];
+        correctMsg.textContent = `${translations[lang].correctMessage} ${nbIngredients} ${translations[lang].ingredients}`;
+      }
+    }
+
+    if (incorrectMsg) {
+      // Extraire le nombre d'ingrédients du texte actuel
+      const match = incorrectMsg.textContent.match(/\d+/);
+      if (match) {
+        const nbIngredients = match[0];
+        incorrectMsg.textContent = `${translations[lang].incorrectMessage} ${nbIngredients} ${translations[lang].ingredients}`;
+      }
+    }
 
     // Popup de modération (si présente)
     const moderationText = document.getElementById('moderationText');
@@ -649,7 +681,6 @@
     changeLanguage(newLang);
   });
 
-  // ==================== TIMER ====================
   const TOTAL_TIME = 300;
   let timeLeft = TOTAL_TIME;
   let timerInterval;
